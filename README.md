@@ -8,6 +8,16 @@ Meet **RFSentry**, a radio field notebook for Android and desktop. Open a captur
 
 **[Download the offline demo](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-Demo.html)** · [Android app](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry.apk) · [Checksums](SHA256SUMS)
 
+## Android · December 2026 refresh
+
+**[Get both APKs and release checksums](https://github.com/MrHaVoC805/RFSentry-FieldKit/releases)**
+
+**RFSentry 2.1.0-fold8** brings alerts into their own tab. Customize MITRE rules, tune thresholds with AI, and try a scenario in Team Adversary Lab. AI options now include Grok and custom endpoints. Review your provider’s data policy before sending operational information.
+
+**Dissector 0.1.0** updates how Wireshark EK output maps Wi-Fi deauthentication reasons and EAPOL frames into RFSentry.
+
+Download the main APK on Android and open it from Downloads. Install the companion separately if needed. Both builds reuse their previous Android version codes. Check the SHA-256 hashes to distinguish them. The source ZIPs and browser demo are earlier snapshots.
+
 ## First mission · Find the chatterbox
 
 Download the demo and open it in your browser. The signals are simulated. Leave the antenna, API key and internet connection at home.
