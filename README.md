@@ -26,7 +26,9 @@
 
 ## Install
 
-> **Download availability.** This source update includes all three projects. The [RFSentry APK](RFSentry.apk?raw=true) and [Dissector APK](RFSentry-Dissector.apk?raw=true) are earlier builds and may lack features described here. The existing Dissector APK omits native TShark and dumpcap. DSD is available here as source only.
+**Download APKs** · [RFSentry](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry.apk) · [DSD](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-DSD.apk) · [Dissector](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-Dissector.apk)
+
+The Dissector APK does not bundle native TShark or dumpcap. See the [Dissector source](RFSentry-Dissector-Companion-GitHub.zip) for native setup.
 
 1. Download the APKs from this repository. The two companions are optional.
 2. Install them on Android 8.0 or later. Use all three from the same release, because the companions only accept a main app signed with the same key.
