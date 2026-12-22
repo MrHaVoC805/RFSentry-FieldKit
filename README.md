@@ -1,49 +1,65 @@
-# 📡 RFSentry Field Kit
+# RFSentry
 
-**The room is empty. The air is busy.**
+**A pocket RF field kit for Android.** Scan the air, catch rogue access points, survey a building in 3D and hunt down unknown transmitters, all from a green-phosphor CRT console.
 
-A Wi-Fi network called `SETUP` just appeared on the third floor. Did someone leave a new controller in setup mode? Or are you picking up the shop next door?
+[User guide (PDF)](RFSentry-User-Guide.pdf) · [Main source](RFSentry-App-GitHub.zip) · [DSD source](RFSentry-DSD-Companion-GitHub.zip) · [Dissector source](RFSentry-Dissector-Companion-GitHub.zip) · [Checksums](SHA256SUMS)
 
-Meet **RFSentry**, a radio field notebook for Android and desktop. Open a capture, pick a transmission, and see what it tells you. Check the source against your equipment list, mark where you heard it, and save your findings for the next shift.
+## Highlights
 
-**[Download the offline demo](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-Demo.html)** · [Android app](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry.apk) · [Checksums](SHA256SUMS)
+- **Live monitoring.** Wi-Fi (2.4, 5 and 6 GHz), BLE and 5G/LTE with the phone’s own radios, plus trace and waterfall views
+- **SDR support.** RTL-SDR V4/V3 and HackRF over USB-C OTG, any rtl_tcp source, WiPry 2500 sweep import, and remote SDRangel for a PlutoSDR
+- **Threat alerts.** Evil-twin, rogue AP, wrong-channel and new-device detection against your own baseline, mapped to MITRE ATT&CK
+- **Wardriving.** Live GPS trail, per-session logs, and CSV, GeoJSON and JSON export
+- **3D site surveys.** Four built-in buildings or your own .glb, .gltf or .svg, guided room-by-room walks, and confidence-scored transmitter estimates
+- **Signal hunt.** Bayesian location estimate for one signal of interest
+- **Team mode.** Shared surveys over local Wi-Fi, your own relay, Firebase or Supabase
+- **AI explanations, if you want them.** Gemini, Claude, OpenAI, Grok, any OpenAI-compatible API, or a local Raspberry Pi 5 or Jetson. Keys are encrypted on the device
+- **Built for foldables and ordinary phones alike**
 
-## Android · December 2026 refresh
+## The three apps
 
-**[Get both APKs and release checksums](https://github.com/MrHaVoC805/RFSentry-FieldKit/releases)**
+| App | Version | What it does |
+| --- | --- | --- |
+| **RFSentry** | 2.1.0 | The main app. Works on its own |
+| **RFSentry DSD** | 1.0.0 | Decodes P25 Phase 1, DMR, NXDN48/96, D-STAR, ProVoice and X2-TDMA voice. Needs an SDR |
+| **RFSentry Dissector** | 0.1.0 | Wireshark dissection on the phone, plus monitor-mode capture on supported rooted phones |
 
-**RFSentry 2.1.0-fold8** brings alerts into their own tab. Customize MITRE rules, tune thresholds with AI, and try a scenario in Team Adversary Lab. AI options now include Grok and custom endpoints. Review your provider’s data policy before sending operational information.
+## Install
 
-**Dissector 0.1.0** updates how Wireshark EK output maps Wi-Fi deauthentication reasons and EAPOL frames into RFSentry.
+> **Download availability.** This source update includes all three projects. The [RFSentry APK](RFSentry.apk?raw=true) and [Dissector APK](RFSentry-Dissector.apk?raw=true) are earlier builds and may lack features described here. The existing Dissector APK omits native TShark and dumpcap. DSD is available here as source only.
 
-Download the main APK on Android and open it from Downloads. Install the companion separately if needed. Both builds reuse their previous Android version codes. Check the SHA-256 hashes to distinguish them. The source ZIPs and browser demo are earlier snapshots.
+1. Download the APKs from this repository. The two companions are optional.
+2. Install them on Android 8.0 or later. Use all three from the same release, because the companions only accept a main app signed with the same key.
+3. Open each companion once, then open RFSentry and allow Location and Nearby devices.
+4. No hardware handy? Go to **Settings → Operating Source → Demo Simulation**.
 
-## First mission · Find the chatterbox
+## What works on which phone
 
-Download the demo and open it in your browser. The signals are simulated. Leave the antenna, API key and internet connection at home.
+| Feature | Stock phone | Phone + SDR | Rooted + monitor mode |
+| --- | --- | --- | --- |
+| Wi-Fi, BLE and cellular scanning | Yes | Yes | Yes |
+| Evil-twin and rogue AP alerts | Yes | Yes | Yes |
+| Wardriving and site surveys | Yes | Yes | Yes |
+| Sub-GHz, LMR and airband spectrum | No | Yes | With an SDR |
+| Digital voice | No | With DSD | With an SDR and DSD |
+| Raw 802.11 capture, deauth and handshake alerts | No | No | With Dissector |
 
-For a packet you can pull apart, extract the [main source kit](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-App-GitHub.zip) and follow **START-HERE.md**. Open `examples/lab.pcapng` under **Radio → Captures**, select the Wi-Fi beacon and hit **Investigate**. Now add `02:00:00:00:00:07` to the space’s approved list and investigate again. Same packet. One more clue.
+## Good to know
 
-## Field FAQ
+- Wi-Fi, BLE and cellular spectrum is drawn from Android scan results, not raw RF samples.
+- Captures on a stock phone contain scan telemetry in a .pcap container, not 802.11 frames.
+- SDR bands outside voice log carriers by frequency and strength. They don’t decode sensor data.
+- Location results are signal-strength estimates. Confirm them on foot.
+- Wardriving needs the app open and the screen on.
 
-### Did anyone connect to that network?
+## Transmitting
 
-The beacon tells you the access point advertised it. Whether anyone joined is a separate question. RFSentry lets you keep the packet evidence and your follow-up notes together.
+RFSentry has no deauth, jamming or injection features. One optional feature transmits: the **reference broadcast** on the Team tab, which helps calibrate team surveys. It can use a BLE beacon, a local Wi-Fi hotspot, or a HackRF tone at 433.92, 915 or 2,450 MHz. It stays off until you start it, and the HackRF options require you to confirm you’re authorized to transmit.
 
-### Can I point my phone at the ceiling and find the transmitter?
+## Responsible use
 
-You can log readings as you walk and compare them on a floor grid. Each pin marks where you took a reading. Walls, reflections and neighboring floors can fool even a very convincing signal.
+Monitor only networks and radio systems you own or have permission to assess. Privacy keys are for systems you administer. Laws on receiving, decoding and transmitting vary by country and state, and you’re responsible for following yours.
 
-### Can I bring my own radio?
+## Credits
 
-Yes. On desktop, SDRangel handles the receiver and tuning. RFSentry takes the sample stream. Start with the RTL-SDR V4 setup in the main kit’s README, or bring a saved capture and skip the hardware.
-
-### Does my capture go to AI?
-
-The desktop workflow works locally. If you explicitly request a hosted explanation, it sends selected metadata, including signal type and observation count. You can review the fields first. The raw capture stays local.
-
-### What’s the second APK?
-
-The [Dissector companion](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-Dissector.apk) is an experimental Android bridge to Wireshark tools. **This APK omits the native TShark and dumpcap binaries.** See the [companion source kit](https://github.com/MrHaVoC805/RFSentry-FieldKit/raw/refs/heads/main/RFSentry-Dissector-Companion-GitHub.zip) for native build and integration steps. Live monitor mode on the phone’s own Wi-Fi radio requires root and compatible hardware.
-
-Use only where you have permission. Keep real captures, floor plans and device lists out of public issues.
+RFSentry builds on [szechyjs/dsd](https://github.com/szechyjs/dsd), [szechyjs/mbelib](https://github.com/szechyjs/mbelib), Wireshark, MapLibre and Three.js.
